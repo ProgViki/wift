@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Property } from "@/types/property";
+import FavoriteButton from "./FavoriteButton";
 
 export default function PropertyCard({
   property,
@@ -19,16 +20,13 @@ export default function PropertyCard({
             className="object-cover transition duration-500 group-hover:scale-105"
           />
 
-          <div className="absolute left-4 top-4 rounded-full bg-white px-3 py-2 text-xs font-bold">
+          {/* Property Status */}
+          <div className="absolute left-4 top-4 rounded-full bg-white px-3 py-2 text-xs font-bold shadow-sm">
             {property.purpose}
           </div>
 
-          <button
-            onClick={(e) => e.preventDefault()}
-            className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white text-lg shadow"
-          >
-            ♡
-          </button>
+          {/* Favorite Button */}
+          <FavoriteButton />
         </div>
 
         <div className="p-5">
